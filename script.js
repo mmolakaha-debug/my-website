@@ -140,11 +140,10 @@
             instance.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+      }, { threshold: 0.01, rootMargin: "0px 0px -6% 0px" });
       root.classList.add("motion-enabled");
       revealItems.forEach(item => observer.observe(item));
-      // Fail open if an observer callback is delayed or interrupted.
-      window.setTimeout(() => revealItems.forEach(item => item.classList.add("visible")), 2200);
+      // Only reveal items as they enter the viewport; avoid a page-wide delayed animation.
     } catch (_) {
       revealItems.forEach(item => item.classList.add("visible"));
     }
@@ -154,7 +153,7 @@
   function updateScrollState() {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    if (progress) progress.style.width = (ratio * 100) + "%";
+    if (progress) progress.style.transform = "scaleX(" + ratio + ")";
     if (header) header.classList.toggle("scrolled", window.scrollY > 24);
     let activeId = "home";
     const marker = window.scrollY + Math.min(window.innerHeight * 0.34, 260);
@@ -185,7 +184,7 @@
       const phrase = roles[roleIndex];
       charIndex += deleting ? -1 : 1;
       typedRole.textContent = phrase.slice(0, charIndex);
-      let delay = deleting ? 38 : 65;
+      let delay = deleting ? 48 : 72;
       if (!deleting && charIndex >= phrase.length) { deleting = true; delay = 1400; }
       else if (deleting && charIndex <= 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; delay = 260; }
       timerId = window.setTimeout(typeNext, delay);
