@@ -141,9 +141,10 @@
           }
         });
       }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+      root.classList.add("motion-enabled");
       revealItems.forEach(item => observer.observe(item));
-      // Keep content visible; observer only adds entrance state for optional styling.
-      window.setTimeout(() => revealItems.forEach(item => item.classList.add("visible")), 2600);
+      // Fail open if an observer callback is delayed or interrupted.
+      window.setTimeout(() => revealItems.forEach(item => item.classList.add("visible")), 2200);
     } catch (_) {
       revealItems.forEach(item => item.classList.add("visible"));
     }
