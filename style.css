@@ -356,3 +356,67 @@ html.motion-ready .reveal.visible {
     opacity:1 !important; visibility:visible !important; transform:none !important;
   }
 }
+
+
+/* Motion polish — restrained, consistent and mobile-friendly */
+.ambient {
+  animation: ambient-drift 32s ease-in-out infinite alternate;
+  opacity: .075;
+}
+.ambient-two { animation-delay: -12s; }
+.ambient-three { animation-delay: -20s; }
+.orbit-c {
+  animation: orbit-spin 110s linear infinite;
+  opacity: .7;
+}
+.float-chip {
+  animation: float-gentle 8s ease-in-out infinite;
+  will-change: transform;
+}
+.chip-bottom { animation-delay: -4s; }
+.caret,.caret-small { animation: blink-soft 1.15s steps(2,start) infinite; }
+.code-window { transition: transform .65s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; }
+.code-window:hover { transform: perspective(900px) rotateY(-2deg) rotateX(1deg) translateY(-3px); }
+.button,.contact-button,.project-card,.about-card,.skill-card,.journey-intro {
+  transition-timing-function: cubic-bezier(.2,.7,.2,1);
+}
+.button:hover,.contact-button:hover { transform: translateY(-2px); }
+.project-card:hover { transform: translateY(-3px); }
+.about-card:hover,.skill-card:hover,.journey-intro:hover { transform: translateY(-3px); }
+html.motion-enabled .reveal {
+  opacity: 0;
+  transform: translate3d(0,14px,0);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+}
+html.motion-enabled .reveal.visible {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+.hero-copy > .reveal:nth-child(2) { transition-delay: .06s; }
+.hero-copy > .reveal:nth-child(3) { transition-delay: .12s; }
+.hero-copy > .reveal:nth-child(4) { transition-delay: .18s; }
+.hero-copy > .reveal:nth-child(5) { transition-delay: .24s; }
+.hero-copy > .reveal:nth-child(6) { transition-delay: .30s; }
+@keyframes float-gentle {
+  0%,100% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(0,-5px,0); }
+}
+@keyframes blink-soft { 50% { opacity: .25; } }
+@media (max-width:760px) {
+  .ambient { animation-duration: 42s; }
+  .orbit-c { animation-duration: 150s; }
+  .float-chip { animation-duration: 10s; }
+  .code-window { transform:none; }
+  .code-window:hover { transform:translateY(-2px); }
+}
+@media (hover:none) {
+  .button:hover,.contact-button:hover,.project-card:hover,
+  .about-card:hover,.skill-card:hover,.journey-intro:hover,
+  .code-window:hover { transform:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ambient,.orbit-c,.float-chip,.caret,.caret-small { animation:none !important; }
+  html.motion-enabled .reveal,html.motion-enabled .reveal.visible {
+    opacity:1 !important; transform:none !important; transition:none !important;
+  }
+}
