@@ -468,3 +468,49 @@ html.motion-enabled .reveal.visible {
     transition:none !important;
   }
 }
+
+
+/* Keep logo-like marks and icon artwork crisp; animate the card, not its glyphs. */
+.skill-symbol,
+.card-icon,
+.tool-grid,
+.tool-grid span,
+.tool-center,
+.tool-center span,
+.media-orb,
+.media-ring,
+.art-label,
+.art-cross,
+.art-caption,
+.project-number,
+.project-type {
+  animation:none !important;
+  transition:none !important;
+  filter:none !important;
+  backface-visibility:visible;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+.skill-symbol,
+.card-icon,
+.tool-grid,
+.tool-center,
+.media-orb,
+.media-ring {
+  opacity:1;
+  transform:none;
+}
+.tool-grid { opacity:.6; }
+.skill-card .skill-symbol,
+.project-art .tool-grid,
+.project-art .tool-center {
+  will-change:auto;
+}
+@media (max-width:760px) {
+  .skill-card,
+  .project-card,
+  .about-card { backface-visibility:hidden; }
+  .skill-symbol,
+  .tool-center,
+  .tool-grid span { contain:paint; }
+}
