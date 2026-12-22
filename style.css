@@ -404,3 +404,67 @@ html.motion-enabled .reveal.visible {
     opacity:1 !important; transform:none !important; transition:none !important;
   }
 }
+
+
+/* Performance-focused motion system: fewer moving layers, smoother entrances */
+html { scroll-behavior:smooth; }
+.scroll-progress span { width:100%; transform:scaleX(0); transition:none; will-change:transform; }
+html[dir="rtl"] .scroll-progress span { transform-origin:right; }
+html[dir="ltr"] .scroll-progress span { transform-origin:left; }
+
+/* Reveal only animates composited properties and uses one consistent curve. */
+.reveal,
+html.motion-enabled .reveal,
+html.motion-enabled .reveal.visible {
+  opacity:1;
+  transform:none;
+  transition:none;
+}
+html.motion-enabled .reveal:not(.visible) {
+  opacity:0;
+  transform:translate3d(0,10px,0);
+  transition:opacity 520ms cubic-bezier(.22,1,.36,1),
+             transform 520ms cubic-bezier(.22,1,.36,1);
+}
+html.motion-enabled .reveal.visible {
+  opacity:1;
+  transform:translate3d(0,0,0);
+  transition:opacity 520ms cubic-bezier(.22,1,.36,1),
+             transform 520ms cubic-bezier(.22,1,.36,1);
+}
+.delay-one,.delay-two,
+.hero-copy > .reveal:nth-child(n) { transition-delay:0ms !important; }
+
+/* Keep decorative movement slow and avoid animating large blurred layers. */
+.ambient { animation:none !important; }
+.orbit-c { animation:orbit-spin 150s linear infinite; }
+.float-chip { animation:float-gentle 9s ease-in-out infinite; }
+.chip-bottom { animation-delay:-4.5s; }
+@keyframes float-gentle {
+  0%,100% { transform:translate3d(0,0,0); }
+  50% { transform:translate3d(0,-4px,0); }
+}
+@media (max-width:760px) {
+  .orbit-c { animation:none; }
+  .float-chip { animation:none; }
+  .visual-glow { filter:blur(42px); }
+  .glass-card,.site-header.scrolled,.nav-links.open {
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+  }
+  html.motion-enabled .reveal:not(.visible),
+  html.motion-enabled .reveal.visible {
+    transition-duration:460ms;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  .ambient,.orbit-c,.float-chip,.caret,.caret-small { animation:none !important; }
+  html.motion-enabled .reveal,
+  html.motion-enabled .reveal:not(.visible),
+  html.motion-enabled .reveal.visible {
+    opacity:1 !important;
+    transform:none !important;
+    transition:none !important;
+  }
+}
