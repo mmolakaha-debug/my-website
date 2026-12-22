@@ -142,7 +142,7 @@
         });
       }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
       revealItems.forEach(item => observer.observe(item));
-      root.classList.add("motion-ready");
+      // Keep content visible; observer only adds entrance state for optional styling.
       window.setTimeout(() => revealItems.forEach(item => item.classList.add("visible")), 2600);
     } catch (_) {
       revealItems.forEach(item => item.classList.add("visible"));
