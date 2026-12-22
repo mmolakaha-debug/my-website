@@ -81,78 +81,84 @@
     root.lang = language;
     root.dir = isPersian ? "rtl" : "ltr";
     body.dir = root.dir;
-
     document.querySelectorAll("[data-i18n]").forEach((element) => {
-      const key = element.dataset.i18n;
-      const value = translations[language][key];
+      const value = translations[language][element.dataset.i18n];
       if (typeof value === "string") element.innerHTML = value;
     });
-
-    languageToggle.textContent = isPersian ? "EN" : "FA";
-    languageToggle.setAttribute("aria-label", translations[language][isPersian ? "switchToEnglish" : "switchToPersian"]);
-    menuToggle.setAttribute("aria-label", translations[language][menuToggle.getAttribute("aria-expanded") === "true" ? "menuClose" : "menuOpen"]);
-    document.title = isPersian
-      ? "Mohammad (DexTer) — DEXTER / NEXUS"
-      : "Mohammad (DexTer) — DEXTER / NEXUS";
+    if (languageToggle) {
+      languageToggle.textContent = isPersian ? "EN" : "FA";
+      languageToggle.setAttribute("aria-label", translations[language][isPersian ? "switchToEnglish" : "switchToPersian"]);
+    }
+    if (menuToggle) {
+      const open = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-label", translations[language][open ? "menuClose" : "menuOpen"]);
+    }
     if (persist) {
-      try { localStorage.setItem("dexter-language", language); } catch (_) { /* Storage may be disabled. */ }
+      try { localStorage.setItem("dexter-language", language); } catch (_) {}
     }
   }
 
-  languageToggle.addEventListener("click", () => {
-    setLanguage(currentLanguage === "fa" ? "en" : "fa");
-  });
+  try {
+    const saved = localStorage.getItem("dexter-language");
+    if (saved === "fa" || saved === "en") currentLanguage = saved;
+  } catch (_) {}
+  setLanguage(currentLanguage, false);
 
-  function closeMenu() {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", translations[currentLanguage].menuOpen);
+  if (languageToggle) {
+    languageToggle.addEventListener("click", () => setLanguage(currentLanguage === "fa" ? "en" : "fa"));
   }
 
-  menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute("aria-label", translations[currentLanguage][isOpen ? "menuClose" : "menuOpen"]);
-  });
+  if (menuToggle && navLinks) {
+    const closeMenu = () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", translations[currentLanguage].menuOpen);
+    };
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", translations[currentLanguage][open ? "menuClose" : "menuOpen"]);
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+    document.addEventListener("click", event => {
+      if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+    });
+  }
 
-  navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
-  });
-  document.addEventListener("click", (event) => {
-    if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
-  });
-
-  // Reveal content as it enters the viewport; keep it visible when motion is reduced.
-  const revealItems = document.querySelectorAll(".reveal");
+  // Fail-open reveal: content is visible by default. Animation is opt-in only after
+  // the observer is successfully created, with a timed fallback in case it fails.
+  const revealItems = Array.from(document.querySelectorAll(".reveal"));
   if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-    revealItems.forEach((item) => item.classList.add("visible"));
+    revealItems.forEach(item => item.classList.add("visible"));
   } else {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-    revealItems.forEach((item) => revealObserver.observe(item));
+    try {
+      const observer = new IntersectionObserver((entries, instance) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            instance.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+      revealItems.forEach(item => observer.observe(item));
+      root.classList.add("motion-ready");
+      window.setTimeout(() => revealItems.forEach(item => item.classList.add("visible")), 2600);
+    } catch (_) {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
   }
 
-  // Update header state, scroll progress, and active navigation link in one scroll pass.
   const sections = Array.from(document.querySelectorAll("main section[id]"));
   function updateScrollState() {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
-    progress.style.width = (Math.min(1, Math.max(0, ratio)) * 100) + "%";
-    header.classList.toggle("scrolled", window.scrollY > 24);
-
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    if (progress) progress.style.width = (ratio * 100) + "%";
+    if (header) header.classList.toggle("scrolled", window.scrollY > 24);
     let activeId = "home";
     const marker = window.scrollY + Math.min(window.innerHeight * 0.34, 260);
-    sections.forEach((section) => {
-      if (section.offsetTop <= marker) activeId = section.id;
-    });
-    navLinks.querySelectorAll(".nav-link").forEach((link) => {
+    sections.forEach(section => { if (section.offsetTop <= marker) activeId = section.id; });
+    if (navLinks) navLinks.querySelectorAll(".nav-link").forEach(link => {
       const active = link.getAttribute("href") === "#" + activeId;
       link.classList.toggle("active", active);
       if (active) link.setAttribute("aria-current", "location");
@@ -160,7 +166,6 @@
     });
     scrollTicking = false;
   }
-
   window.addEventListener("scroll", () => {
     if (!scrollTicking) {
       window.requestAnimationFrame(updateScrollState);
@@ -170,40 +175,24 @@
   window.addEventListener("resize", updateScrollState, { passive: true });
   updateScrollState();
 
-  // A subtle role rotator; it becomes static for visitors who prefer reduced motion.
   const typedRole = document.getElementById("typedRole");
   const roles = ["Aspiring Software Developer", "Web Development Learner", "Digital Creator"];
   if (typedRole && !reducedMotion.matches) {
-    let roleIndex = 0;
-    let charIndex = roles[0].length;
-    let deleting = false;
-    let timerId;
+    let roleIndex = 0, charIndex = roles[0].length, deleting = false, timerId = 0;
     const typeNext = () => {
+      if (document.hidden) return;
       const phrase = roles[roleIndex];
       charIndex += deleting ? -1 : 1;
       typedRole.textContent = phrase.slice(0, charIndex);
-      let delay = deleting ? 38 : 68;
-      if (!deleting && charIndex >= phrase.length) {
-        deleting = true;
-        delay = 1450;
-      } else if (deleting && charIndex <= 0) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        delay = 300;
-      }
+      let delay = deleting ? 38 : 65;
+      if (!deleting && charIndex >= phrase.length) { deleting = true; delay = 1400; }
+      else if (deleting && charIndex <= 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; delay = 260; }
       timerId = window.setTimeout(typeNext, delay);
     };
-    timerId = window.setTimeout(typeNext, 1800);
+    timerId = window.setTimeout(typeNext, 1600);
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) window.clearTimeout(timerId);
-      else if (typedRole && !document.hidden) timerId = window.setTimeout(typeNext, 500);
+      window.clearTimeout(timerId);
+      if (!document.hidden) timerId = window.setTimeout(typeNext, 500);
     });
   }
-
-  // Restore language preference safely; default to Persian for first-time visitors.
-  try {
-    const saved = localStorage.getItem("dexter-language");
-    if (saved === "fa" || saved === "en") currentLanguage = saved;
-  } catch (_) { /* Storage may be unavailable in private browsing. */ }
-  setLanguage(currentLanguage, false);
 })();
