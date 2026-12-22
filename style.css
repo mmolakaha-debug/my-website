@@ -268,15 +268,6 @@ html[dir="rtl"] .section-index{letter-spacing:0}
 
 
 
-/* DEXTER mobile-first stability pass */
-.reveal,
-html.motion-ready .reveal,
-html.motion-ready .reveal:not(.visible),
-html.motion-ready .reveal.visible {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
-}
 .nav {
   display:flex;
   align-items:center;
@@ -351,13 +342,6 @@ html.motion-ready .reveal.visible {
   .hero-actions .button { min-height:44px; }
   .scroll-hint { font-size:10px; }
 }
-@media (prefers-reduced-motion:reduce) {
-  .reveal,html.motion-ready .reveal,html.motion-ready .reveal:not(.visible) {
-    opacity:1 !important; visibility:visible !important; transform:none !important;
-  }
-}
-
-
 /* Motion polish — restrained, consistent and mobile-friendly */
 .ambient {
   animation: ambient-drift 32s ease-in-out infinite alternate;
