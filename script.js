@@ -1,133 +1,209 @@
-// DexTer website — all editable profile data lives here.
-const SITE_CONFIG = {
-  name: "Mohammad",
-  alias: "DexTer",
-  xUrl: "https://x.com/Dexterfwc",
-  githubUrl: "https://github.com/mmolakaha-debug"
-};
+/* DEXTER / NEXUS — progressive enhancement, no dependencies */
+(() => {
+  "use strict";
 
-const translations = {
-  en: {
-    navHome:"Home",navAbout:"About",navInterests:"Interests",navProjects:"Projects",navContact:"Contact",
-    eyebrow:"PERSONAL SPACE / 2026",hello:"Hey, I'm",alias:"Also known as DexTer.",
-    heroDescription:"Curious about technology, creativity, and everything in between.",
-    explore:"Explore my world",getInTouch:"Get in touch",heroFootnote:"Learning. Creating. Exploring.",
-    chipCurious:"CURIOUS BY DEFAULT",chipBuilding:"BUILDING MY OWN PATH",scroll:"SCROLL TO EXPLORE",
-    aboutTitle:"A little about me.",aboutLead:"Still learning.<br><span>Always building.</span>",
-    aboutText:"I'm Mohammad, also known as DexTer. I'm interested in technology, programming, creative media, and discovering new things. I enjoy experimenting with ideas and turning curiosity into real projects. This is my little corner of the internet.",
-    aboutAside:"A personal space for the things I’m curious about, the things I make, and the things I’m still figuring out.",
-    noteLabel:"NO FINISHED STORY. JUST THE JOURNEY.",interestsTitle:"Things I'm into.",
-    interestsSubtitle:"A few topics that keep me curious.",programming:"Programming",
-    programmingText:"Exploring web development and building useful digital products.",technology:"Technology",
-    technologyText:"Following technology, software, and the digital world.",editing:"Video Editing",
-    editingText:"Experimenting with visual storytelling and editing.",creativity:"Creativity",
-    creativityText:"Learning, exploring ideas, and creating new things.",projectsTitle:"Things I'm building.",
-    projectsSubtitle:"Small steps, real experiments, and ideas in progress.",personalProject:"PERSONAL PROJECT",
-    nexusMediaText:"A personal media project exploring technology, internet access, and digital issues.",
-    nexusToolboxText:"A collection of useful digital tools designed to make everyday tasks easier.",
-    inProgress:"In progress",rightNow:"RIGHT NOW",nowTitle:"What I'm up to.",
-    nowText:"Currently learning, experimenting, and working on new ideas. Always exploring something new.",
-    learningPill:"Learning",experimentingPill:"Experimenting",buildingPill:"Building",sayHello:"SAY HELLO",
-    contactTitle:"Let's connect.",contactText:"Find me around the internet. I'm always happy to connect and exchange ideas.",
-    followOnX:"Find me on X",githubProfile:"GitHub profile",
-    footer:"© 2026 Mohammad (DexTer). Made with curiosity."
-  },
-  fa: {
-    navHome:"خانه",navAbout:"درباره من",navInterests:"علاقه‌مندی‌ها",navProjects:"پروژه‌ها",navContact:"ارتباط",
-    eyebrow:"فضای شخصی / ۲۰۲۶",hello:"سلام، من",alias:"همون DexTer.",
-    heroDescription:"کنجکاو درباره تکنولوژی، خلاقیت و هر چیزی که بین این دو قرار می‌گیره.",
-    explore:"دنیای من رو ببین",getInTouch:"ارتباط با من",heroFootnote:"یاد می‌گیرم. می‌سازم. کشف می‌کنم.",
-    chipCurious:"همیشه کنجکاو",chipBuilding:"در حال ساختن مسیر خودم",scroll:"برای کشف بیشتر اسکرول کن",
-    aboutTitle:"کمی درباره من.",aboutLead:"هنوز در حال یادگیری‌ام.<br><span>همیشه در حال ساختن.</span>",
-    aboutText:"من محمد هستم، با نام مستعار DexTer. به تکنولوژی، برنامه‌نویسی، رسانه‌های خلاقانه و کشف چیزهای جدید علاقه دارم. از تجربه کردن ایده‌ها و تبدیل کنجکاوی به پروژه‌های واقعی لذت می‌برم. اینجا گوشه کوچکی از اینترنت منه.",
-    aboutAside:"فضای شخصی من برای چیزهایی که برام جذابن، چیزهایی که می‌سازم و چیزهایی که هنوز دارم کشفشون می‌کنم.",
-    noteLabel:"هنوز داستان کاملی نیست؛ فقط مسیر ادامه داره.",interestsTitle:"چیزهایی که دوست دارم.",
-    interestsSubtitle:"چند موضوع که همیشه کنجکاوم نگه می‌دارن.",programming:"برنامه‌نویسی",
-    programmingText:"کشف دنیای توسعه وب و ساخت محصولات دیجیتال کاربردی.",technology:"تکنولوژی",
-    technologyText:"دنبال کردن فناوری، نرم‌افزار و دنیای دیجیتال.",editing:"تدوین ویدئو",
-    editingText:"تجربه کردن روایت تصویری و تدوین ویدئو.",creativity:"خلاقیت",
-    creativityText:"یادگیری، کشف ایده‌ها و خلق چیزهای تازه.",projectsTitle:"چیزهایی که می‌سازم.",
-    projectsSubtitle:"قدم‌های کوچک، تجربه‌های واقعی و ایده‌هایی که هنوز در حال شکل گرفتنن.",personalProject:"پروژه شخصی",
-    nexusMediaText:"یک پروژه رسانه‌ای شخصی درباره تکنولوژی، دسترسی به اینترنت و مسائل دنیای دیجیتال.",
-    nexusToolboxText:"مجموعه‌ای از ابزارهای دیجیتال کاربردی برای ساده‌تر کردن کارهای روزمره.",
-    inProgress:"در حال توسعه",rightNow:"این روزها",nowTitle:"این روزها مشغول چی‌ام؟",
-    nowText:"در حال یادگیری، تجربه کردن و کار روی ایده‌های جدیدم. همیشه چیزی برای کشف کردن وجود داره.",
-    learningPill:"یادگیری",experimentingPill:"تجربه کردن",buildingPill:"ساختن",sayHello:"سلامی بکن",
-    contactTitle:"در ارتباط باشیم.",contactText:"می‌تونی من رو در شبکه‌های اجتماعی پیدا کنی. همیشه از آشنایی و تبادل ایده استقبال می‌کنم.",
-    followOnX:"پیدا کردن من در X",githubProfile:"پروفایل گیت‌هاب",
-    footer:"© ۲۰۲۶ محمد (DexTer). ساخته‌شده با کنجکاوی."
-  }
-};
-
-let currentLanguage = "en";
-const languageToggle = document.getElementById("languageToggle");
-
-function setLanguage(language) {
-  currentLanguage = language;
-  const isPersian = language === "fa";
-  document.documentElement.lang = language;
-  document.documentElement.dir = isPersian ? "rtl" : "ltr";
-  document.body.dir = isPersian ? "rtl" : "ltr";
-  document.querySelectorAll("[data-i18n]").forEach((element) => {
-    const key = element.dataset.i18n;
-    if (translations[language][key] !== undefined) {
-      element.innerHTML = translations[language][key];
+  const translations = {
+    fa: {
+      skip:"رفتن به محتوای اصلی",navHome:"خانه",navAbout:"درباره من",navInterests:"علاقه‌مندی‌ها",navProjects:"پروژه‌ها",navJourney:"مسیر یادگیری",navContact:"ارتباط",
+      eyebrow:"در حال یادگیری، ساختن و تجربه‌کردن",hello:"سلام، من محمد هستم",
+      heroDescription:"علاقه‌مند به فناوری و دنیای برنامه‌نویسی؛ در مسیر یادگیری و ساخت ابزارها و تجربه‌های دیجیتال کاربردی.",
+      viewProjects:"دیدن پروژه‌ها",viewGithub:"مشاهده GitHub",heroMeta:"یادگیری مداوم · ایده‌های تازه · ساختن با کنجکاوی",scroll:"برای کاوش بیشتر اسکرول کن",
+      aboutTitle:"کنجکاوی، نقطه‌ی شروع <span class='gradient-text'>هر چیزی است.</span>",aboutSubtitle:"در مسیر کشف ایده‌ها و تبدیل آن‌ها به تجربه‌های دیجیتال.",
+      aboutCardOneTitle:"یادگیری و ساختن",aboutCardOneText:"به برنامه‌نویسی و توسعه نرم‌افزار علاقه دارم و از یادگیری مفاهیم تازه و به‌کارگیری آن‌ها در پروژه‌های شخصی لذت می‌برم.",
+      aboutCardTwoTitle:"ابزارهای کاربردی",aboutCardTwoText:"دوست دارم ابزارهای دیجیتال مفید بسازم؛ چیزهایی که استفاده از فناوری را ساده‌تر و در دسترس‌تر کنند.",
+      aboutCardThreeTitle:"رشد پیوسته",aboutCardThreeText:"هر پروژه فرصتی برای تمرین، تجربه و بهترشدن است؛ مسیر یادگیری را قدم‌به‌قدم ادامه می‌دهم.",
+      aboutQuote:"ایده‌ها با کنجکاوی شروع می‌شوند؛ با تمرین شکل می‌گیرند.",
+      interestsTitle:"چیزهایی که <span class='gradient-text'>دنبال می‌کنم</span>",interestsSubtitle:"حوزه‌هایی که در حال یادگیری و کشف بیشترشان هستم.",
+      learningPractice:"یادگیری و تمرین",webInterfaces:"ساخت رابط‌های وب",webDev:"توسعه وب",interestLearning:"علاقه‌مندی و یادگیری",
+      programming:"برنامه‌نویسی",logicConcepts:"کاوش مفاهیم و منطق",technology:"فناوری",newIdeas:"دنبال‌کردن ایده‌های تازه",
+      videoEditing:"تدوین ویدئو",digitalCreativity:"علاقه به خلاقیت دیجیتال",
+      projectsTitle:"ایده‌هایی که <span class='gradient-text'>جان گرفته‌اند</span>",projectsSubtitle:"پروژه‌های شخصی در فضای دیجیتال و فناوری.",
+      nexusMediaText:"پروژه‌ای رسانه‌ای در حوزه فناوری، اینترنت و موضوعات دیجیتال.",
+      nexusToolboxText:"مجموعه‌ای از ابزارهای دیجیتال کاربردی با رویکرد local-first و توجه به حریم خصوصی.",
+      viewProject:"مشاهده پروژه",builtWithCuriosity:"ساخته‌شده با کنجکاوی و علاقه",moreOnGithub:"پروژه‌های بیشتر در GitHub",
+      journeyTitle:"هر قدم، <span class='gradient-text'>یک امکان تازه</span>",journeySubtitle:"این مسیر درباره پیشرفت پیوسته است؛ نه رسیدن به یک نقطه ثابت.",
+      journeyCardTitle:"در حال ساختن مسیر خودم",journeyCardText:"با تمرین برنامه‌نویسی، آشنایی بیشتر با وب و ساخت پروژه‌های شخصی، قدم‌به‌قدم تجربه‌های تازه به دست می‌آورم.",
+      nowLabel:"اکنون",ongoingLabel:"مداوم",nextLabel:"بعدی",
+      roadmapOneTitle:"یادگیری پایه‌ها",roadmapOneText:"تمرین مفاهیم برنامه‌نویسی، JavaScript و ساختار وب.",
+      roadmapTwoTitle:"ساخت پروژه‌های شخصی",roadmapTwoText:"تبدیل ایده‌های کوچک به تجربه‌های دیجیتال قابل استفاده.",
+      roadmapThreeTitle:"ادامه کاوش",roadmapThreeText:"یادگیری مهارت‌های تازه و بهترکردن پروژه‌ها با تجربه بیشتر.",
+      contactTitle:"ایده‌ی بعدی را <span class='gradient-text'>از کجا شروع کنیم؟</span>",
+      contactText:"برای دیدن کارها و پروژه‌ها، از راه‌های زیر سر بزنید.",codeProjects:"کدها و پروژه‌ها",mediaContact:"رسانه و ارتباط",
+      footer:"ساخته‌شده با علاقه به فناوری و یادگیری.",websiteCode:"کد وب‌سایت",
+      menuOpen:"باز کردن منو",menuClose:"بستن منو",switchToEnglish:"تغییر زبان به انگلیسی",switchToPersian:"تغییر زبان به فارسی"
+    },
+    en: {
+      skip:"Skip to main content",navHome:"Home",navAbout:"About",navInterests:"Interests",navProjects:"Projects",navJourney:"Learning path",navContact:"Contact",
+      eyebrow:"LEARNING, BUILDING & EXPLORING",hello:"Hey, I'm Mohammad",
+      heroDescription:"Curious about technology and software development; learning by building useful tools and thoughtful digital experiences.",
+      viewProjects:"Explore projects",viewGithub:"View GitHub",heroMeta:"Continuous learning · Fresh ideas · Building with curiosity",scroll:"SCROLL TO EXPLORE",
+      aboutTitle:"Curiosity is where <span class='gradient-text'>everything begins.</span>",aboutSubtitle:"Discovering ideas and turning them into digital experiences.",
+      aboutCardOneTitle:"Learning & building",aboutCardOneText:"I'm interested in programming and software development, and enjoy learning new concepts and applying them to personal projects.",
+      aboutCardTwoTitle:"Useful tools",aboutCardTwoText:"I like building practical digital tools that make technology simpler and more accessible.",
+      aboutCardThreeTitle:"Steady growth",aboutCardThreeText:"Every project is a chance to practice, experiment, and improve. I'm moving forward one step at a time.",
+      aboutQuote:"Ideas begin with curiosity; practice gives them shape.",
+      interestsTitle:"Things I'm <span class='gradient-text'>exploring.</span>",interestsSubtitle:"A few areas I'm learning about and exploring further.",
+      learningPractice:"Learning & practice",webInterfaces:"Building web interfaces",webDev:"Web development",interestLearning:"Interest & learning",
+      programming:"Programming",logicConcepts:"Exploring logic & concepts",technology:"Technology",newIdeas:"Following new ideas",
+      videoEditing:"Video editing",digitalCreativity:"Creative digital work",
+      projectsTitle:"Ideas brought <span class='gradient-text'>to life.</span>",projectsSubtitle:"Personal projects across digital media and technology.",
+      nexusMediaText:"A media project exploring technology, internet access, and digital topics.",
+      nexusToolboxText:"A collection of practical digital tools with a local-first approach and a focus on privacy.",
+      viewProject:"View project",builtWithCuriosity:"Built with curiosity and care",moreOnGithub:"More projects on GitHub",
+      journeyTitle:"Every step brings <span class='gradient-text'>a new possibility.</span>",journeySubtitle:"It's about continuous progress, not reaching a fixed destination.",
+      journeyCardTitle:"Building my own path",journeyCardText:"By practicing programming, exploring the web, and building personal projects, I'm gaining experience one step at a time.",
+      nowLabel:"NOW",ongoingLabel:"ONGOING",nextLabel:"NEXT",
+      roadmapOneTitle:"Learning the fundamentals",roadmapOneText:"Practicing programming concepts, JavaScript, and how the web works.",
+      roadmapTwoTitle:"Building personal projects",roadmapTwoText:"Turning small ideas into useful digital experiences.",
+      roadmapThreeTitle:"Keep exploring",roadmapThreeText:"Learning new skills and improving projects through experience.",
+      contactTitle:"Where should the <span class='gradient-text'>next idea begin?</span>",
+      contactText:"Explore my work and projects through the links below.",codeProjects:"Code & projects",mediaContact:"Media & updates",
+      footer:"Made with curiosity about technology and learning.",websiteCode:"Website source",
+      menuOpen:"Open menu",menuClose:"Close menu",switchToEnglish:"Switch language to English",switchToPersian:"Switch language to Persian"
     }
-  });
-  languageToggle.textContent = isPersian ? "EN" : "FA";
-  languageToggle.setAttribute("aria-label", isPersian ? "Switch to English" : "تغییر زبان به فارسی");
-  try { localStorage.setItem("dexter-language", language); } catch (_) {}
-}
+  };
 
-languageToggle.addEventListener("click", () => {
-  setLanguage(currentLanguage === "en" ? "fa" : "en");
-});
+  const root = document.documentElement;
+  const body = document.body;
+  const languageToggle = document.getElementById("languageToggle");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  const header = document.getElementById("siteHeader");
+  const progress = document.getElementById("scrollProgress");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let currentLanguage = "fa";
+  let scrollTicking = false;
 
-const menuToggle = document.getElementById("menuToggle");
-const mobileNav = document.getElementById("mobileNav");
-menuToggle.addEventListener("click", () => {
-  const open = mobileNav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(open));
-});
-mobileNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mobileNav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
+  function setLanguage(language, persist = true) {
+    if (!translations[language]) return;
+    currentLanguage = language;
+    const isPersian = language === "fa";
+    root.lang = language;
+    root.dir = isPersian ? "rtl" : "ltr";
+    body.dir = root.dir;
 
-function configureOptionalLink(id, url) {
-  const link = document.getElementById(id);
-  if (url && /^https:\/\/[^\s]+$/i.test(url)) {
-    link.href = url;
-    link.hidden = false;
-  } else {
-    link.hidden = true;
-  }
-}
-configureOptionalLink("xLink", SITE_CONFIG.xUrl);
-configureOptionalLink("githubLink", SITE_CONFIG.githubUrl);
-
-// Reveal sections gently as they enter the viewport.
-const revealItems = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        currentObserver.unobserve(entry.target);
-      }
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.dataset.i18n;
+      const value = translations[language][key];
+      if (typeof value === "string") element.innerHTML = value;
     });
-  }, { threshold: 0.12 });
-  revealItems.forEach((item) => observer.observe(item));
-} else {
-  revealItems.forEach((item) => item.classList.add("visible"));
-}
 
-// Restore the visitor's last language preference.
-let savedLanguage = "en";
-try {
-  const stored = localStorage.getItem("dexter-language");
-  if (stored === "fa" || stored === "en") savedLanguage = stored;
-} catch (_) {}
-setLanguage(savedLanguage);
+    languageToggle.textContent = isPersian ? "EN" : "FA";
+    languageToggle.setAttribute("aria-label", translations[language][isPersian ? "switchToEnglish" : "switchToPersian"]);
+    menuToggle.setAttribute("aria-label", translations[language][menuToggle.getAttribute("aria-expanded") === "true" ? "menuClose" : "menuOpen"]);
+    document.title = isPersian
+      ? "Mohammad (DexTer) — DEXTER / NEXUS"
+      : "Mohammad (DexTer) — DEXTER / NEXUS";
+    if (persist) {
+      try { localStorage.setItem("dexter-language", language); } catch (_) { /* Storage may be disabled. */ }
+    }
+  }
+
+  languageToggle.addEventListener("click", () => {
+    setLanguage(currentLanguage === "fa" ? "en" : "fa");
+  });
+
+  function closeMenu() {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", translations[currentLanguage].menuOpen);
+  }
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", translations[currentLanguage][isOpen ? "menuClose" : "menuOpen"]);
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+  document.addEventListener("click", (event) => {
+    if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+  });
+
+  // Reveal content as it enters the viewport; keep it visible when motion is reduced.
+  const revealItems = document.querySelectorAll(".reveal");
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("visible"));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    revealItems.forEach((item) => revealObserver.observe(item));
+  }
+
+  // Update header state, scroll progress, and active navigation link in one scroll pass.
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
+  function updateScrollState() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+    progress.style.width = (Math.min(1, Math.max(0, ratio)) * 100) + "%";
+    header.classList.toggle("scrolled", window.scrollY > 24);
+
+    let activeId = "home";
+    const marker = window.scrollY + Math.min(window.innerHeight * 0.34, 260);
+    sections.forEach((section) => {
+      if (section.offsetTop <= marker) activeId = section.id;
+    });
+    navLinks.querySelectorAll(".nav-link").forEach((link) => {
+      const active = link.getAttribute("href") === "#" + activeId;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    scrollTicking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(updateScrollState);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+  window.addEventListener("resize", updateScrollState, { passive: true });
+  updateScrollState();
+
+  // A subtle role rotator; it becomes static for visitors who prefer reduced motion.
+  const typedRole = document.getElementById("typedRole");
+  const roles = ["Aspiring Software Developer", "Web Development Learner", "Digital Creator"];
+  if (typedRole && !reducedMotion.matches) {
+    let roleIndex = 0;
+    let charIndex = roles[0].length;
+    let deleting = false;
+    let timerId;
+    const typeNext = () => {
+      const phrase = roles[roleIndex];
+      charIndex += deleting ? -1 : 1;
+      typedRole.textContent = phrase.slice(0, charIndex);
+      let delay = deleting ? 38 : 68;
+      if (!deleting && charIndex >= phrase.length) {
+        deleting = true;
+        delay = 1450;
+      } else if (deleting && charIndex <= 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        delay = 300;
+      }
+      timerId = window.setTimeout(typeNext, delay);
+    };
+    timerId = window.setTimeout(typeNext, 1800);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) window.clearTimeout(timerId);
+      else if (typedRole && !document.hidden) timerId = window.setTimeout(typeNext, 500);
+    });
+  }
+
+  // Restore language preference safely; default to Persian for first-time visitors.
+  try {
+    const saved = localStorage.getItem("dexter-language");
+    if (saved === "fa" || saved === "en") currentLanguage = saved;
+  } catch (_) { /* Storage may be unavailable in private browsing. */ }
+  setLanguage(currentLanguage, false);
+})();
