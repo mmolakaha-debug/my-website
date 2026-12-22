@@ -4,32 +4,32 @@
 
   const translations = {
     fa: {
-      skip:"رفتن به محتوای اصلی",navHome:"خانه",navAbout:"درباره من",navInterests:"علاقه‌مندی‌ها",navProjects:"پروژه‌ها",navJourney:"مسیر یادگیری",navContact:"ارتباط",
-      eyebrow:"در حال یادگیری، ساختن و تجربه‌کردن",hello:"سلام، من محمد هستم",
-      heroDescription:"علاقه‌مند به فناوری و دنیای برنامه‌نویسی؛ در مسیر یادگیری و ساخت ابزارها و تجربه‌های دیجیتال کاربردی.",
-      viewProjects:"دیدن پروژه‌ها",viewGithub:"مشاهده GitHub",heroMeta:"یادگیری مداوم · ایده‌های تازه · ساختن با کنجکاوی",scroll:"برای کاوش بیشتر اسکرول کن",
-      aboutTitle:"کنجکاوی، نقطه‌ی شروع <span class='gradient-text'>هر چیزی است.</span>",aboutSubtitle:"در مسیر کشف ایده‌ها و تبدیل آن‌ها به تجربه‌های دیجیتال.",
-      aboutCardOneTitle:"یادگیری و ساختن",aboutCardOneText:"به برنامه‌نویسی و توسعه نرم‌افزار علاقه دارم و از یادگیری مفاهیم تازه و به‌کارگیری آن‌ها در پروژه‌های شخصی لذت می‌برم.",
-      aboutCardTwoTitle:"ابزارهای کاربردی",aboutCardTwoText:"دوست دارم ابزارهای دیجیتال مفید بسازم؛ چیزهایی که استفاده از فناوری را ساده‌تر و در دسترس‌تر کنند.",
-      aboutCardThreeTitle:"رشد پیوسته",aboutCardThreeText:"هر پروژه فرصتی برای تمرین، تجربه و بهترشدن است؛ مسیر یادگیری را قدم‌به‌قدم ادامه می‌دهم.",
-      aboutQuote:"ایده‌ها با کنجکاوی شروع می‌شوند؛ با تمرین شکل می‌گیرند.",
-      interestsTitle:"چیزهایی که <span class='gradient-text'>دنبال می‌کنم</span>",interestsSubtitle:"حوزه‌هایی که در حال یادگیری و کشف بیشترشان هستم.",
-      learningPractice:"یادگیری و تمرین",webInterfaces:"ساخت رابط‌های وب",webDev:"توسعه وب",interestLearning:"علاقه‌مندی و یادگیری",
-      programming:"برنامه‌نویسی",logicConcepts:"کاوش مفاهیم و منطق",technology:"فناوری",newIdeas:"دنبال‌کردن ایده‌های تازه",
-      videoEditing:"تدوین ویدئو",digitalCreativity:"علاقه به خلاقیت دیجیتال",
-      projectsTitle:"ایده‌هایی که <span class='gradient-text'>جان گرفته‌اند</span>",projectsSubtitle:"پروژه‌های شخصی در فضای دیجیتال و فناوری.",
-      nexusMediaText:"پروژه‌ای رسانه‌ای در حوزه فناوری، اینترنت و موضوعات دیجیتال.",
-      nexusToolboxText:"مجموعه‌ای از ابزارهای دیجیتال کاربردی با رویکرد local-first و توجه به حریم خصوصی.",
-      viewProject:"مشاهده پروژه",builtWithCuriosity:"ساخته‌شده با کنجکاوی و علاقه",moreOnGithub:"پروژه‌های بیشتر در GitHub",
-      journeyTitle:"هر قدم، <span class='gradient-text'>یک امکان تازه</span>",journeySubtitle:"این مسیر درباره پیشرفت پیوسته است؛ نه رسیدن به یک نقطه ثابت.",
-      journeyCardTitle:"در حال ساختن مسیر خودم",journeyCardText:"با تمرین برنامه‌نویسی، آشنایی بیشتر با وب و ساخت پروژه‌های شخصی، قدم‌به‌قدم تجربه‌های تازه به دست می‌آورم.",
-      nowLabel:"اکنون",ongoingLabel:"مداوم",nextLabel:"بعدی",
-      roadmapOneTitle:"یادگیری پایه‌ها",roadmapOneText:"تمرین مفاهیم برنامه‌نویسی، JavaScript و ساختار وب.",
-      roadmapTwoTitle:"ساخت پروژه‌های شخصی",roadmapTwoText:"تبدیل ایده‌های کوچک به تجربه‌های دیجیتال قابل استفاده.",
-      roadmapThreeTitle:"ادامه کاوش",roadmapThreeText:"یادگیری مهارت‌های تازه و بهترکردن پروژه‌ها با تجربه بیشتر.",
-      contactTitle:"راه‌های <span class='gradient-text'>ارتباطی</span>",
-      contactText:"از طریق حساب‌ها و شبکه‌های اجتماعی زیر می‌توانید با من در ارتباط باشید.",codeProjects:"کدها و پروژه‌ها",mediaContact:"رسانه و ارتباط",
-      footer:"ساخته‌شده با علاقه به فناوری و یادگیری.",websiteCode:"کد وب‌سایت",
+      skip:"رفتن به محتوای اصلی",navHome:"خونه",navAbout:"درباره‌م",navInterests:"علاقه‌هام",navProjects:"پروژه‌هام",navJourney:"مسیر یادگیری",navContact:"ارتباط با من",
+      eyebrow:"دارم یاد می‌گیرم، می‌سازم و تجربه می‌کنم",hello:"سلام، من محمدم",
+      heroDescription:"به فناوری و برنامه‌نویسی علاقه دارم؛ دارم یاد می‌گیرم و ابزارها و تجربه‌های دیجیتال کاربردی می‌سازم.",
+      viewProjects:"دیدن پروژه‌ها",viewGithub:"رفتن به GitHub",heroMeta:"یادگیری همیشگی · ایده‌های تازه · ساختن از روی کنجکاوی",scroll:"بیا بیشتر بگردیم",
+      aboutTitle:"همه‌چی از <span class='gradient-text'>کنجکاوی شروع می‌شه.</span>",aboutSubtitle:"ایده‌های تازه رو پیدا می‌کنم و سعی می‌کنم به چیزهای واقعی و دیجیتال تبدیلشون کنم.",
+      aboutCardOneTitle:"یاد گرفتن و ساختن",aboutCardOneText:"برنامه‌نویسی و ساخت نرم‌افزار رو دوست دارم؛ مخصوصاً وقتی چیز تازه‌ای یاد می‌گیرم و توی پروژه‌هام امتحانش می‌کنم.",
+      aboutCardTwoTitle:"ابزارهای به‌دردبخور",aboutCardTwoText:"دوست دارم ابزارهایی بسازم که کار با فناوری رو راحت‌تر و دم‌دست‌تر کنن.",
+      aboutCardThreeTitle:"قدم‌به‌قدم بهتر شدن",aboutCardThreeText:"هر پروژه یه فرصت تازه‌ست برای تمرین و بهتر شدن. قرار نیست یه‌شبه همه‌چی رو بلد باشم؛ قدم‌به‌قدم جلو می‌رم.",
+      aboutQuote:"ایده‌ها با کنجکاوی شروع می‌شن و با تمرین جون می‌گیرن.",
+      interestsTitle:"چیزهایی که <span class='gradient-text'>بهشون علاقه دارم</span>",interestsSubtitle:"چندتا از حوزه‌هایی که دارم بیشتر می‌شناسم و یاد می‌گیرم.",
+      learningPractice:"یادگیری و تمرین",webInterfaces:"ساخت ظاهر سایت‌ها",webDev:"طراحی و توسعه وب",interestLearning:"علاقه و یادگیری",
+      programming:"برنامه‌نویسی",logicConcepts:"فهم منطق و مفاهیم برنامه‌نویسی",technology:"دنیای فناوری",newIdeas:"دنبال کردن چیزهای تازه",
+      videoEditing:"ادیت ویدئو",digitalCreativity:"ساختن چیزهای خلاقانه با ابزارهای دیجیتال",
+      projectsTitle:"ایده‌هایی که <span class='gradient-text'>تبدیل به پروژه شدن</span>",projectsSubtitle:"چیزهایی که توی مسیر علاقه‌مندی‌هام ساختم یا دارم روشون کار می‌کنم.",
+      nexusMediaText:"یه پروژه رسانه‌ای درباره فناوری، اینترنت و اتفاقات دنیای دیجیتال.",
+      nexusToolboxText:"مجموعه‌ای از ابزارهای کاربردی که تا جای ممکن روی خود دستگاه اجرا می‌شن و حریم خصوصی رو جدی می‌گیرن.",
+      viewProject:"دیدن پروژه",builtWithCuriosity:"با کنجکاوی و علاقه ساخته شده",moreOnGithub:"پروژه‌های بیشتر توی GitHub",
+      journeyTitle:"هر قدم، <span class='gradient-text'>یه فرصت تازه‌ست</span>",journeySubtitle:"مهم اینه که کم‌کم جلو برم و هر روز یه چیز تازه یاد بگیرم.",
+      journeyCardTitle:"دارم مسیر خودم رو می‌سازم",journeyCardText:"با تمرین برنامه‌نویسی، یاد گرفتن وب و ساخت پروژه‌های شخصی، دارم کم‌کم تجربه جمع می‌کنم.",
+      nowLabel:"الان",ongoingLabel:"همیشه",nextLabel:"بعدی",
+      roadmapOneTitle:"یاد گرفتن پایه‌ها",roadmapOneText:"تمرین مفاهیم برنامه‌نویسی، JavaScript و اینکه وب چطور کار می‌کنه.",
+      roadmapTwoTitle:"ساخت پروژه‌های خودم",roadmapTwoText:"تبدیل ایده‌های کوچیک به ابزارها و پروژه‌هایی که واقعاً بشه ازشون استفاده کرد.",
+      roadmapThreeTitle:"ادامه دادن و تجربه کردن",roadmapThreeText:"یاد گرفتن مهارت‌های تازه و بهتر کردن پروژه‌ها با تجربه‌ای که به دست میارم.",
+      contactTitle:"راه‌های <span class='gradient-text'>ارتباط با من</span>",
+      contactText:"از این راه‌ها می‌تونی پیدام کنی و باهام در ارتباط باشی.",codeProjects:"کدها و پروژه‌هام",mediaContact:"کانال و خبرها",
+      footer:"با علاقه به فناوری و یادگیری ساخته شده.",websiteCode:"کد وب‌سایت",
       menuOpen:"باز کردن منو",menuClose:"بستن منو",switchToEnglish:"تغییر زبان به انگلیسی",switchToPersian:"تغییر زبان به فارسی"
     },
     en: {
@@ -71,7 +71,7 @@
   const header = document.getElementById("siteHeader");
   const progress = document.getElementById("scrollProgress");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let currentLanguage = "fa";
+  let currentLanguage = "en";
   let scrollTicking = false;
 
   function setLanguage(language, persist = true) {
