@@ -265,3 +265,40 @@ html[dir="rtl"] .section-index{letter-spacing:0}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
   .glass-card,.site-header.scrolled,.nav-links.open{background:rgba(13,20,33,.97)}
 }
+
+/* Mobile reliability + progressive enhancement safety patch */
+.nav { flex-direction: row; flex-wrap: nowrap; }
+.nav-actions { display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 9px; flex-shrink: 0; white-space: nowrap; }
+.language-toggle, .menu-toggle { flex: 0 0 auto; }
+@media (max-width: 760px) {
+  .nav { gap: 12px; }
+  .nav-links { z-index: 60; max-height: min(72vh, 520px); overflow-y: auto; }
+  .nav-actions { margin-inline-start: auto; }
+  .hero { padding-top: 118px; }
+  .hero-copy { width: 100%; }
+  .hero-visual { max-width: 100%; }
+}
+@media (max-width: 540px) {
+  .nav { height: 64px; }
+  .nav-actions { gap: 8px; }
+  .language-toggle { width: 40px; height: 38px; }
+  .menu-toggle { width: 40px; height: 38px; }
+  .hero { padding-top: 112px; }
+  .hero-title { overflow-wrap: anywhere; }
+  .role-line { flex-wrap: wrap; }
+  .hero-actions .button { min-height: 45px; }
+}
+/* Never leave the page blank if JavaScript or IntersectionObserver fails. */
+.reveal { opacity: 1; transform: none; }
+html.motion-ready .reveal:not(.visible) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+html.motion-ready .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready .reveal,
+  html.motion-ready .reveal:not(.visible) { opacity: 1; transform: none; }
+}
