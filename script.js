@@ -27,8 +27,8 @@
       roadmapOneTitle:"یادگیری پایه‌ها",roadmapOneText:"تمرین مفاهیم برنامه‌نویسی، JavaScript و ساختار وب.",
       roadmapTwoTitle:"ساخت پروژه‌های شخصی",roadmapTwoText:"تبدیل ایده‌های کوچک به تجربه‌های دیجیتال قابل استفاده.",
       roadmapThreeTitle:"ادامه کاوش",roadmapThreeText:"یادگیری مهارت‌های تازه و بهترکردن پروژه‌ها با تجربه بیشتر.",
-      contactTitle:"ایده‌ی بعدی را <span class='gradient-text'>از کجا شروع کنیم؟</span>",
-      contactText:"برای دیدن کارها و پروژه‌ها، از راه‌های زیر سر بزنید.",codeProjects:"کدها و پروژه‌ها",mediaContact:"رسانه و ارتباط",
+      contactTitle:"راه‌های <span class='gradient-text'>ارتباطی</span>",
+      contactText:"از طریق حساب‌ها و شبکه‌های اجتماعی زیر می‌توانید با من در ارتباط باشید.",codeProjects:"کدها و پروژه‌ها",mediaContact:"رسانه و ارتباط",
       footer:"ساخته‌شده با علاقه به فناوری و یادگیری.",websiteCode:"کد وب‌سایت",
       menuOpen:"باز کردن منو",menuClose:"بستن منو",switchToEnglish:"تغییر زبان به انگلیسی",switchToPersian:"تغییر زبان به فارسی"
     },
@@ -56,8 +56,8 @@
       roadmapOneTitle:"Learning the fundamentals",roadmapOneText:"Practicing programming concepts, JavaScript, and how the web works.",
       roadmapTwoTitle:"Building personal projects",roadmapTwoText:"Turning small ideas into useful digital experiences.",
       roadmapThreeTitle:"Keep exploring",roadmapThreeText:"Learning new skills and improving projects through experience.",
-      contactTitle:"Where should the <span class='gradient-text'>next idea begin?</span>",
-      contactText:"Explore my work and projects through the links below.",codeProjects:"Code & projects",mediaContact:"Media & updates",
+      contactTitle:"Contact <span class='gradient-text'>&amp; Socials</span>",
+      contactText:"Find my profiles and projects through the links below.",codeProjects:"Code & projects",mediaContact:"Media & updates",
       footer:"Made with curiosity about technology and learning.",websiteCode:"Website source",
       menuOpen:"Open menu",menuClose:"Close menu",switchToEnglish:"Switch language to English",switchToPersian:"Switch language to Persian"
     }
